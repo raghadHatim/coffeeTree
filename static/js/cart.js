@@ -2,7 +2,7 @@
 (function () {
   var rows = document.getElementById('cart-items');
   var totalEl = document.getElementById('cart-total');
-  var countEl = document.getElementById('.cart-count');
+  var countEl = document.querySelector('.cart-count');
   var emptyEl = document.getElementById('cart-empty');
   var summaryEl = document.getElementById('cart-summary');
   if (!rows) return;
@@ -22,8 +22,8 @@
     totalEl.textContent = money(total);
     if (countEl) countEl.textContent = count;
     var empty = rows.children.length === 0;
-    emptyEl.hidden = !empty;
-    summaryEl.hidden = empty;
+    if (emptyEl) emptyEl.hidden = !empty;
+    if (summaryEl) summaryEl.hidden = empty;
   }
 
   rows.addEventListener('click', function (e) {
